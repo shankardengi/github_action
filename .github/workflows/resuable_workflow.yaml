@@ -1,0 +1,22 @@
+name: Reusable Workflow
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      name:
+        description: 'Name to greet'
+        required: true
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: greet the world
+        run: echo "Hello, ${{ inputs.name || 'Current Workspace'}}!"
+      - name: current repository
+        run: |
+          echo "This workflow is running in the repository: ${{ github.repository }}"
+          echo "current branch: ${{ github.ref }}"
+      - name: check out the repository
+        uses: actions/checkout@v4
+      - name: list files
+        run: ls -la
